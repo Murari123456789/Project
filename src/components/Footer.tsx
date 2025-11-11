@@ -42,7 +42,22 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-bold mb-4">ABOUT US</h3>
             <p className="mb-4">Discover the world of Apple — the latest iPhones, MacBooks, and more, all in one place. Premium tech, trusted service, and unbeatable deals — only at E-commerce Store.</p>
+            <div className="flex space-x-4 mt-4">
+              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="Facebook">
+                <Facebook className="h-5 w-5" />
+              </button>
+              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="Instagram">
+                <Instagram className="h-5 w-5" />
+              </button>
+              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="Twitter">
+                <Twitter className="h-5 w-5" />
+              </button>
+              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="WhatsApp">
+                <MessageCircle className="h-5 w-5" />
+              </button>
           </div>
+          </div>
+          
 
           {/* Quick Links */}
           <div>
@@ -68,7 +83,6 @@ const Footer = () => {
             <p><strong>ADDRESS:</strong><br />E-Commerce Store, Kathmandu, Nepal</p>
             <p className="mt-2"><strong>PHONE:</strong><br />+977 9742858522</p>
             <p className="mt-2"><strong>EMAIL:</strong><br />Blaze123795@gmail.com@gmail.com</p>
-            <p className="mt-2"><strong>WORKING DAYS/HOURS:</strong><br />Sun - Friday / 10AM - 8PM</p>
           </div>
 
           {/* Subscribe Newsletter */}
@@ -92,20 +106,7 @@ const Footer = () => {
                 {loading ? 'Subscribing...' : 'SUBSCRIBE'}
               </button>
             </form>
-            <div className="flex space-x-4 mt-4">
-              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="Facebook">
-                <Facebook className="h-5 w-5" />
-              </button>
-              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="Instagram">
-                <Instagram className="h-5 w-5" />
-              </button>
-              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="Twitter">
-                <Twitter className="h-5 w-5" />
-              </button>
-              <button type="button" className="p-2 border rounded-full text-white hover:bg-white hover:text-black transition" aria-label="WhatsApp">
-                <MessageCircle className="h-5 w-5" />
-              </button>
-            </div>
+            <p className="mt-2"><strong>WORKING DAYS/HOURS:</strong><br />Sun - Friday / 10AM - 8PM</p>
           </div>
         </div>
 

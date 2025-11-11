@@ -32,7 +32,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 group">
             <span className="text-2xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
-              Store
+              Apple Store
             </span>
           </Link>
 
