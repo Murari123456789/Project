@@ -1,51 +1,41 @@
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShoppingCart, Eye } from 'lucide-react';
+import { useProducts } from '../context/ProductContext';
+import { useCart } from '../context/CartContext';
+import { toast } from 'sonner';
 
 const Home = () => {
+  const { products } = useProducts();
+  const { addToCart } = useCart();
+  
+  // Get featured products (first 4)
+  const featuredProducts = products.slice(0, 4);
+
+  const handleAddToCart = (product: any) => {
+    addToCart({
+      _id: product._id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    });
+    toast.success(`${product.name} added to cart!`);
+  };
+
   return (
-    <div style={{ minHeight: '100vh', width: '100%', backgroundColor: '#ffffff' }}>
+    <div className="min-h-screen bg-white w-full">
       {/* Hero Section */}
-      <section style={{ 
-        position: 'relative',
-        background: 'linear-gradient(to bottom right, #f9fafb, #ffffff, #f9fafb)',
-        color: '#111827',
-        padding: '80px 16px',
-        overflow: 'hidden'
-      }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 16px', position: 'relative', zIndex: 10 }}>
-          <div style={{ maxWidth: '896px', margin: '0 auto', textAlign: 'center' }}>
-            <div style={{ marginBottom: '24px' }}>
-              <span style={{ fontSize: '48px', display: 'inline-block', marginBottom: '16px' }}>
-                Store
-              </span>
-            </div>
-            <h1 style={{ 
-              fontSize: '48px',
-              fontWeight: 'bold',
-              marginBottom: '24px',
-              color: '#111827',
-              lineHeight: '1.2'
-            }}>
+      <section className="relative bg-gradient-to-br from-gray-50 via-white to-gray-50 text-gray-900 py-24 md:py-40 overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 text-gray-900 leading-tight">
               Welcome to Store
             </h1>
-            <p style={{ 
-              fontSize: '20px',
-              color: '#4b5563',
-              marginBottom: '40px',
-              maxWidth: '672px',
-              margin: '0 auto 40px',
-              lineHeight: '1.6'
-            }}>
+            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
               Discover the latest Apple products and innovations. Experience premium technology designed for your lifestyle.
             </p>
-            <div style={{ 
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
               <Link to="/products">
                 <Button size="lg" className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
                   Shop Now
@@ -62,87 +52,71 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section style={{ 
-        padding: '80px 16px',
-        backgroundColor: '#ffffff',
-        borderTop: '1px solid #e5e7eb'
-      }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 16px' }}>
-          <div style={{ 
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '48px'
-          }}>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ 
-                width: '64px',
-                height: '64px',
-                backgroundColor: '#f3f4f6',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 24px'
-              }}>
-                <svg style={{ width: '32px', height: '32px', color: '#4b5563' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                </svg>
-              </div>
-              <h3 style={{ fontSize: '20px', fontWeight: '600', marginBottom: '12px', color: '#111827' }}>
-                Free Shipping
-              </h3>
-              <p style={{ color: '#4b5563', lineHeight: '1.6' }}>
-                On orders over $50. Fast and reliable delivery to your door.
+      {/* Featured Products Section */}
+      {featuredProducts.length > 0 && (
+        <section className="py-24 md:py-32 bg-white border-t border-gray-100">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">Featured Products</h2>
+              <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+                Explore our handpicked selection of premium products
               </p>
             </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ 
-                width: '64px',
-                height: '64px',
-                backgroundColor: '#f3f4f6',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 24px'
-              }}>
-                <svg style={{ width: '32px', height: '32px', color: '#4b5563' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-              </div>
-              <h3 style={{ fontSize: '20px', fontWeight: '600', marginBottom: '12px', color: '#111827' }}>
-                Easy Returns
-              </h3>
-              <p style={{ color: '#4b5563', lineHeight: '1.6' }}>
-                30-day return policy. Shop with confidence and peace of mind.
-              </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {featuredProducts.map((product) => (
+                <div
+                  key={product._id}
+                  className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                >
+                  <Link to={`/product/${product._id}`} className="block">
+                    <div className="relative h-64 bg-gray-100">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = 'https://via.placeholder.com/400x400?text=No+Image';
+                        }}
+                      />
+                    </div>
+                  </Link>
+                  <div className="p-6">
+                    <Link to={`/product/${product._id}`}>
+                      <h3 className="text-lg font-semibold mb-3 line-clamp-1 hover:text-gray-600 transition">{product.name}</h3>
+                    </Link>
+                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">{product.description}</p>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="text-2xl font-bold text-gray-900">${product.price}</span>
+                    </div>
+                    <div className="flex gap-3">
+                      <Button
+                        onClick={() => handleAddToCart(product)}
+                        className="flex-1 bg-gray-900 text-white hover:bg-gray-800"
+                      >
+                        <ShoppingCart className="h-4 w-4 mr-2" />
+                        Add to Cart
+                      </Button>
+                      <Link to={`/product/${product._id}`}>
+                        <Button variant="outline" className="px-4">
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ 
-                width: '64px',
-                height: '64px',
-                backgroundColor: '#f3f4f6',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 24px'
-              }}>
-                <svg style={{ width: '32px', height: '32px', color: '#4b5563' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <h3 style={{ fontSize: '20px', fontWeight: '600', marginBottom: '12px', color: '#111827' }}>
-                Secure Payment
-              </h3>
-              <p style={{ color: '#4b5563', lineHeight: '1.6' }}>
-                100% secure checkout. Your payment information is always protected.
-              </p>
+            <div className="text-center mt-12">
+              <Link to="/products">
+                <Button variant="outline" className="px-8 py-3">
+                  View All Products
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 };
