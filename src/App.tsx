@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Profile from "./pages/Profile";
 import ContactUs from "./pages/ContactUs";
@@ -13,15 +14,16 @@ import { Toaster } from "sonner";
 
 function App() {
   return (
-    <div className="App" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="App w-full min-h-screen flex flex-col">
       <Toaster position="top-right" />
       <Router>
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%', backgroundColor: '#ffffff' }} className="flex flex-col min-h-screen bg-white">
+        <div className="flex flex-col min-h-screen w-full bg-white">
           <Header />
-          <main style={{ flex: 1, width: '100%' }} className="flex-grow">
+          <main className="flex-grow w-full">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/products" element={<Products />} />
+              <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/contact" element={<ContactUs />} />
               <Route
                 path="/cart"
