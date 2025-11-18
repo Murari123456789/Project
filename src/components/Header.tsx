@@ -17,27 +17,20 @@ const Header = () => {
   };
 
   return (
-    <header style={{ 
-      position: 'sticky',
-      top: 0,
-      zIndex: 50,
-      width: '100%',
-      borderBottom: '1px solid #e5e7eb',
-      backgroundColor: 'rgba(255, 255, 255, 0.95)',
-      backdropFilter: 'blur(12px)',
-      boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
-    }} className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 shadow-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-16 md:h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <span className="text-2xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
-              Apple Store
-            </span>
+          <Link to="/" className="flex items-center group">
+            <img 
+              src="/Logo.svg" 
+              alt="Store Logo" 
+              className="h-10 md:h-12 w-auto group-hover:opacity-80 transition-opacity duration-200"
+            />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-12">
             <Link 
               to="/" 
               className="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors duration-200 relative group"
@@ -118,7 +111,7 @@ const Header = () => {
         {/* Mobile menu */}
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-200 animate-in slide-in-from-top duration-200">
-            <nav className="flex flex-col space-y-2">
+            <nav className="flex flex-col space-y-4">
               <Link 
                 to="/" 
                 className="text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 px-4 py-2 rounded-md transition-colors"
