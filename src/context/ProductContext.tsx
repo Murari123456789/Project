@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import axios from 'axios';
 
 interface Product {
   _id: string;
@@ -31,32 +32,29 @@ interface ProductProviderProps {
   children: ReactNode;
 }
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 export const ProductProvider: React.FC<ProductProviderProps> = ({ children }) => {
-  const [products] = useState<Product[]>([
-    {
-      _id: '1',
-      name: 'iPhone 15 Pro',
-      description: 'The most advanced iPhone yet',
-      price: 999,
-      image: 'https://via.placeholder.com/400x400?text=iPhone+15+Pro',
-      category: 'Phones',
-      stock: 50
-    },
-    {
-      _id: '2',
-      name: 'MacBook Pro 16"',
-      description: 'Powerful laptop for professionals',
-      price: 2499,
-      image: 'https://via.placeholder.com/400x400?text=MacBook+Pro',
-      category: 'Laptops',
-      stock: 30
-    }
-  ]);
-  const [loading] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const fetchProducts = async () => {
-    // Mock - replace with actual API call
+    try {
+      setLoading(true);
+      const response = await axios.get(`${API_URL}/products`);
+      if (response.data.success) {
+        setProducts(response.data.data);
+      }
+    } catch (error) {
+      setProducts([]);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
 
   const getProductById = (id: string) => {
     return products.find(product => product._id === id);
